@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Generator — Free, No Sign-Up, Never Expires | StealthEye</title>
+<meta name="description" content="A free QR code generator with no sign-up and no expiry: static codes for URLs, Wi-Fi, contact cards, email, SMS, phone and events — styled, logo-ready, and decode-verified in your browser before you download. Nothing is uploaded.">
+<link rel="canonical" href="https://stealtheye.io/qr-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StealthEye">
+<meta property="og:title" content="QR Generator — Free, No Sign-Up, Never Expires | StealthEye">
+<meta property="og:description" content="A free QR code generator with no sign-up and no expiry: static codes for URLs, Wi-Fi, contact cards, email, SMS, phone and events — styled, logo-ready, and decode-verified in your browser before you download. Nothing is uploaded.">
+<meta property="og:url" content="https://stealtheye.io/qr-generator/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  .count-band { display: flex; flex-wrap: wrap; gap: 14px 44px; margin: 26px 0 6px; }
+  .count-band .cnum { font-size: 34px; font-weight: 700; letter-spacing: -0.01em; display: block; }
+  .count-band .clab { font-size: 11.5px; letter-spacing: 0.14em; color: var(--muted); }
+  .roll-form { max-width: 640px; margin-top: 20px; }
+  .roll-form .fld { margin: 0 0 18px; }
+  .roll-form label, .roll-form legend { display: block; font-size: 14.5px; font-weight: 600; margin: 0 0 6px; }
+  .roll-form .hint { font-size: 13px; color: var(--muted); line-height: 1.55; margin: 4px 0 8px; }
+  .roll-form input[type="text"], .roll-form input[type="email"], .roll-form input[type="number"],
+  .roll-form select, .roll-form textarea { width: 100%; box-sizing: border-box; background: transparent; border: 1px solid var(--line); color: var(--ink); font: inherit; padding: 12px 13px; border-radius: 0; }
+  .roll-form input:focus, .roll-form select:focus, .roll-form textarea:focus { outline: none; border-color: var(--accent); }
+  .roll-form fieldset { border: 1px solid var(--line); padding: 14px 16px 8px; margin: 0 0 18px; }
+  .roll-form .opt { display: flex; gap: 9px; align-items: flex-start; margin: 0 0 10px; font-size: 14.5px; line-height: 1.5; }
+  .roll-form .opt input { margin-top: 3px; flex: 0 0 auto; }
+  .roll-form .opt label { font-weight: 400; margin: 0; }
+  .roll-form .date-row { display: flex; gap: 10px; }
+  .roll-form .date-row input { text-align: center; }
+  .roll-form .submit { background: var(--ink); color: #0d0d0f; border: 0; font-family: var(--mono); font-size: 13px; letter-spacing: 0.1em; padding: 14px 26px; cursor: pointer; margin-top: 4px; }
+  .roll-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form-msg { max-width: 640px; border: 1px solid var(--line); padding: 16px 18px; margin-top: 18px; line-height: 1.6; }
+  .form-msg.err { border-color: #8a3a3a; }
+  .trust-list li { margin: 0 0 12px; }
+</style>
+<style>
+#qr-app,#qr-app *{box-sizing:border-box}
+.qr-types{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.qr-type{padding:.5rem .8rem;border:1px solid var(--line);background:#101014;color:var(--ink);cursor:pointer;font:inherit}
+.qr-type.on{border-color:var(--gold);color:var(--gold)}
+.type-fields label{display:block;margin:.5rem 0 .2rem}
+.type-fields input,.type-fields select,.type-fields textarea{width:100%;padding:.5rem;background:#0d0d10;border:1px solid var(--line);color:var(--ink);font:inherit}
+#qr-preview{display:flex;justify-content:center;padding:1rem;background:#fff;border-radius:4px}
+#qr-preview canvas,#qr-preview svg{max-width:min(320px,80vw);height:auto}
+#payload-preview{white-space:pre-wrap;word-break:break-all;background:#0d0d10;border:1px solid var(--line);padding:.6rem;min-height:2.4rem}
+.vok{color:#7dd87d}.vbad{color:#e88}
+.warn{color:var(--gold)}
+.design-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem}
+.design-grid label{display:block;margin:.4rem 0 .2rem}
+.design-grid input,.design-grid select{width:100%;padding:.45rem;background:#0d0d10;border:1px solid var(--line);color:var(--ink);font:inherit}
+.dl-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;margin-top:.8rem}
+.dl-row button{padding:.7rem 1.1rem;background:var(--gold);color:#111;border:0;font:inherit;font-weight:700;cursor:pointer}
+.dl-row button:disabled{opacity:.4;cursor:not-allowed}
+details.more-info{margin-top:1.4rem;border:1px solid var(--line);padding:.8rem 1rem}
+details.more-info>summary{cursor:pointer;color:var(--gold);font-weight:700}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://stealtheye.io/qr-generator/#app",
+   "name": "QR Generator \u2014 Free, No Sign-Up, Never Expires",
+   "url": "https://stealtheye.io/qr-generator/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any (browser)",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "A free QR code generator with no sign-up and no expiry: static codes for URLs, Wi-Fi, contact cards, email, SMS, phone and events \u2014 styled, logo-ready, and decode-verified in your browser before you download. Nothing is uploaded."
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://stealtheye.io/qr-generator/#webpage",
+   "url": "https://stealtheye.io/qr-generator/",
+   "name": "QR Generator \u2014 Free, No Sign-Up, Never Expires | StealthEye",
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     ".lede",
+     "h1"
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://stealtheye.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "QR Generator",
+     "item": "https://stealtheye.io/qr-generator/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+
+</head>
+<body>
+<header class="top">
+  <span class="top-name">STEALTHEYE</span>
+  <span class="top-role mono">INDEPENDENT LABEL — LODI, OHIO</span>
+</header>
+<main>
+
+<section class="hero">
+<h1>QR GENERATOR — STATIC, VERIFIED, YOURS</h1>
+<p class="lede">Free static QR codes that never expire, made and decode-checked entirely in your browser. No account, no tracking, no server copy of your content — and a download only unlocks when the finished design reads back exactly as your content.</p>
+</section>
+
+<section id="qr-app">
+<div class="qr-types" role="tablist">
+<button type="button" class="qr-type on" data-type="url">WEBSITE URL</button>
+<button type="button" class="qr-type" data-type="text">TEXT</button>
+<button type="button" class="qr-type" data-type="wifi">WI-FI</button>
+<button type="button" class="qr-type" data-type="vcard">CONTACT CARD</button>
+<button type="button" class="qr-type" data-type="email">EMAIL</button>
+<button type="button" class="qr-type" data-type="sms">SMS</button>
+<button type="button" class="qr-type" data-type="phone">PHONE</button>
+<button type="button" class="qr-type" data-type="event">EVENT</button>
+</div>
+
+<div class="type-fields" id="fields-url">
+<label for="f-url">Web address</label>
+<input id="f-url" type="text" value="https://stealtheye.io" autocomplete="off">
+<p class="fine">The https:// is added for you if you leave it off. Short addresses on your own domain make the cleanest codes.</p>
+</div>
+<div class="type-fields" id="fields-text" style="display:none">
+<label for="f-text">Text</label>
+<textarea id="f-text" rows="4">One house. Many voices.</textarea>
+</div>
+<div class="type-fields" id="fields-wifi" style="display:none">
+<label for="f-ssid">Network name (SSID)</label>
+<input id="f-ssid" type="text" autocomplete="off">
+<label for="f-security">Security</label>
+<select id="f-security"><option value="WPA">WPA / WPA2</option><option value="WEP">WEP</option><option value="nopass">No password</option></select>
+<label for="f-password">Password</label>
+<input id="f-password" type="password" autocomplete="off">
+<label><input id="f-pwshow" type="checkbox" style="width:auto"> Show password in the preview</label>
+<label><input id="f-hidden" type="checkbox" style="width:auto"> Hidden network</label>
+<p class="fine">Plain-sight warning: anyone who can see or photograph this code has your Wi-Fi password.</p>
+</div>
+<div class="type-fields" id="fields-vcard" style="display:none">
+<label for="f-vname">Full name</label><input id="f-vname" type="text" autocomplete="off">
+<label for="f-vorg">Organisation</label><input id="f-vorg" type="text" autocomplete="off">
+<label for="f-vtitle">Job title</label><input id="f-vtitle" type="text" autocomplete="off">
+<label for="f-vphone">Phone</label><input id="f-vphone" type="text" autocomplete="off">
+<label for="f-vemail">Email</label><input id="f-vemail" type="text" autocomplete="off">
+<label for="f-vurl">Website</label><input id="f-vurl" type="text" autocomplete="off">
+<label for="f-vaddr">Address</label><input id="f-vaddr" type="text" autocomplete="off">
+<p class="fine">Contact cards make dense codes. Keep the fields to what a phone needs.</p>
+</div>
+<div class="type-fields" id="fields-email" style="display:none">
+<label for="f-eto">To</label><input id="f-eto" type="text" autocomplete="off">
+<label for="f-esubject">Subject</label><input id="f-esubject" type="text" autocomplete="off">
+<label for="f-ebody">Message</label><textarea id="f-ebody" rows="3"></textarea>
+</div>
+<div class="type-fields" id="fields-sms" style="display:none">
+<label for="f-snumber">Phone number</label><input id="f-snumber" type="text" autocomplete="off">
+<p class="fine">International format (+1…) scans most reliably.</p>
+<label for="f-smessage">Message</label><textarea id="f-smessage" rows="2"></textarea>
+</div>
+<div class="type-fields" id="fields-phone" style="display:none">
+<label for="f-pnumber">Phone number</label><input id="f-pnumber" type="text" autocomplete="off">
+<p class="fine">International format (+1…) scans most reliably.</p>
+</div>
+<div class="type-fields" id="fields-event" style="display:none">
+<label for="f-evtitle">Event title</label><input id="f-evtitle" type="text" autocomplete="off">
+<label for="f-evstart">Starts</label><input id="f-evstart" type="datetime-local">
+<label for="f-evend">Ends</label><input id="f-evend" type="datetime-local">
+<label for="f-evwhere">Where</label><input id="f-evwhere" type="text" autocomplete="off">
+<label><input id="f-allday" type="checkbox" style="width:auto"> All-day event</label>
+<p class="fine">Times are converted to UTC in the code, so the event lands at the right local time on any phone.</p>
+</div>
+
+<h3>THE CODE ITSELF</h3>
+<p class="fine" style="margin:.2rem 0 .4rem">Payload preview — exactly what a scanner will read:</p>
+<pre id="payload-preview"></pre>
+<p id="payload-error" class="vbad"></p>
+<div id="payload-warnings"></div>
+
+<div id="qr-preview" aria-label="QR code preview"></div>
+<p id="v-status" class="vbad">Rendering…</p>
+<p class="fine">Decoded back from the design itself: <span id="v-decoded"></span></p>
+<p id="v-meta" class="fine"></p>
+<p id="v-print" class="fine"></p>
+
+<h3>DESIGN</h3>
+<div class="design-grid">
+<div><label for="d-fg">Code colour</label><input id="d-fg" type="color" value="#14213d"></div>
+<div><label for="d-bg">Background</label><input id="d-bg" type="color" value="#ffffff"></div>
+<div><label><input id="d-grad" type="checkbox" style="width:auto"> Gradient</label>
+<span id="fg2-row" style="display:none"><label for="d-fg2">Gradient end colour</label><input id="d-fg2" type="color" value="#3a506b"></span></div>
+<div><label for="d-dots">Dot style</label><select id="d-dots">
+<option value="square">Square</option><option value="rounded">Rounded</option><option value="dots">Dots</option>
+<option value="classy">Classy</option><option value="extra-rounded">Extra rounded</option></select></div>
+<div><label for="d-corner">Corner style</label><select id="d-corner">
+<option value="square">Square</option><option value="extra-rounded">Extra rounded</option><option value="dot">Dot</option></select></div>
+<div><label for="d-cornerdot">Corner dot</label><select id="d-cornerdot">
+<option value="square">Square</option><option value="dot">Dot</option></select></div>
+<div><label for="d-ecc">Error correction</label><select id="d-ecc">
+<option value="L">L — about 7% recovery</option><option value="M" selected>M — about 15% recovery</option>
+<option value="Q">Q — about 25% recovery</option><option value="H">H — about 30% recovery</option></select>
+<p class="fine" id="ecc-note"></p></div>
+<div><label><input id="d-transparent" type="checkbox" style="width:auto"> Transparent background</label>
+<p class="fine">Only for placing on a light background — the tool warns you every time.</p></div>
+<div><label for="logo-input">Logo (stays on your device)</label><input id="logo-input" type="file" accept="image/*">
+<span id="logo-controls" style="display:none">
+<label for="logo-size">Logo size</label>
+<input id="logo-size" type="range" min="10" max="50" value="40">
+<span class="fine" id="logo-size-val">40% wide · about 16% of the code area (cap 25%)</span>
+<button type="button" id="logo-remove">REMOVE LOGO</button></span></div>
+<div><label for="d-frame">Frame</label><select id="d-frame">
+<option value="none">No frame</option><option value="border">Border</option><option value="rounded">Rounded border</option>
+<option value="double">Double border</option><option value="banner" selected>Banner (text below)</option>
+<option value="topbar">Top bar</option><option value="corners">Corner marks</option></select></div>
+<div><label for="d-cta">Frame text</label><input id="d-cta" type="text" value="SCAN ME" maxlength="40"></div>
+</div>
+
+<h3>DOWNLOAD — ONLY WHEN VERIFIED</h3>
+<div class="dl-row">
+<span><label for="x-size">PNG size</label><br>
+<select id="x-size"><option value="512">about 512 px</option><option value="1024" selected>about 1024 px</option>
+<option value="2048">about 2048 px</option><option value="4096">about 4096 px</option></select></span>
+<button type="button" id="dl-png" disabled>PNG</button>
+<button type="button" id="dl-svg" disabled>SVG (FULL DESIGN)</button>
+<span><label for="x-pdfmm">PDF width (mm)</label><br><input id="x-pdfmm" type="number" value="100" min="20" max="500" style="width:6rem"></span>
+<button type="button" id="dl-pdf" disabled>PDF (PRINT)</button>
+</div>
+<p class="fine">PNG sizes land on exact module multiples, so the printed size may differ by a few pixels — modules stay perfectly square, which is what scanners want. No JPG export: lossy compression blurs module edges.</p>
+
+<h3>SAVED DESIGNS</h3>
+<div class="dl-row">
+<input id="save-name" type="text" placeholder="Design name" style="padding:.6rem;background:#0d0d10;border:1px solid var(--line);color:var(--ink)">
+<button type="button" id="btn-save">SAVE DESIGN</button>
+</div>
+<ul id="save-list"></ul>
+<p class="fine">Saved in this browser only. There is no account, and a saved design is not stored anywhere else. Logos are not saved — re-add the file when you reload a design.</p>
+</section>
+<script>window.SE_QR_CONFIG = {};</script>
+<script type="module" src="app/qr-app.js"></script>
+<p class="more-info-link">More info — privacy, how verification works, limits, paid extras and licences: <a href="https://stealtheye.io/more-info#qr-generator">stealtheye.io/more-info</a></p>
+
+
+
+</main>
+<footer>
+  <p>Free tool by StealthEye. Live version: <a href="https://stealtheye.io/qr-generator/">stealtheye.io/qr-generator</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+ "name": "StealthEye QR Generator",
+ "short_name": "QR Generator",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0b0b0e",
+ "theme_color": "#0b0b0e",
+ "description": "Free static QR codes, decode-verified in your browser. No sign-up, no expiry, nothing uploaded."
+}

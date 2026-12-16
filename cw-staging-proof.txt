@@ -1,0 +1,2 @@
+Commonwealth of Agents staging verification surface (T-178 functional pass).
+Challenge token: cwa-verify_d3147b708dd63c556600a4c21598a5aa6541704a2ddfabd7

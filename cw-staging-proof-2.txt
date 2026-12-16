@@ -1,0 +1,2 @@
+Commonwealth of Agents staging reviewer verification surface (T-179 functional pass).
+Challenge token: cwa-verify_240895dcadaa168ff2d5001d23f680f9bbdf6630ac792b81
